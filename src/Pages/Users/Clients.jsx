@@ -13,6 +13,7 @@ import { Dropdown, Menu, MenuButton, MenuItem, menuItemClasses } from "@mui/base
 import Filter from "./Filter";
 import User from "./User";
 import DeleteClient from "./Delete";
+import CreateClient from "./CreateClient";
 
 const blue = {
   100: "#DAECFF",
@@ -160,6 +161,8 @@ const Clients = () => {
   const [selectedUserId, setSelectedUserId] = useState("");
   const [openFilters, setOpenFilters] = useState("");
   const [openUser, setOpenUser] = useState(false);
+  const [openCreateClient, setOpenCreateClient] = useState(false);
+  const [scroll, setScroll] = useState("paper");
 
   ////////////////////////////////////// USE EFFECTS ////////////////////////////////////
   useEffect(() => {
@@ -182,6 +185,10 @@ const Clients = () => {
     setSelectedUserId(userId);
     setOpenDeleteModal(true);
   };
+  const handleCreateClientOpen = (scrollType) => () => {
+    setOpenCreateClient(true);
+    setScroll(scrollType);
+  };
 
   return (
     <div className="w-full">
@@ -189,8 +196,9 @@ const Clients = () => {
       <DeleteClient open={openDeleteModal} setOpen={setOpenDeleteModal} userId={selectedUserId} />
       <Filter open={openFilters} setOpen={setOpenFilters} />
       <User open={openUser} setOpen={setOpenUser} />
+      <CreateClient open={openCreateClient} setOpen={setOpenCreateClient} scroll={scroll} />
 
-      <Topbar />
+      <Topbar handleCreateClientOpen={handleCreateClientOpen} />
       <Table
         rows={clients}
         columns={columns}
